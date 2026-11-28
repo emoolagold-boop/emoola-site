@@ -1,377 +1,251 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="EMOOLA LTD — Financial Data Services &amp; Market Intelligence. Professional financial data services and market intelligence solutions for institutional clients across petroleum, energy, and commodity markets.">
-    <meta name="keywords" content="financial data services, market intelligence, petroleum data, energy markets, commodity data, franchise node, institutional data">
-    <title>EMOOLA LTD — Financial Data Services &amp; Market Intelligence</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%23FFFFFF%27 stroke=%27%23083B44%27 stroke-width=%273%27/%3E%3Ctext x=%2732%27 y=%2750%27 font-family=%27Georgia,serif%27 font-size=%2752%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23083B44%27%3EE%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#083B44">
+<title>EMOOLA Commodity &amp; Energy</title>
+<meta name="description" content="Commodity &amp; Energy (EMOOLA) Ltd is a UK company building data and analysis on crude oil, refined products and LNG moving by sea. Founding stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single-column mobile-first site; full-bleed deep-sea bands with centred inner wrappers; coral and aqua accents */
+:root{
+  --sea:#083B44; --sea-2:#0F5560; --ink:#16252A; --paper:#FAFCFC;
+  --muted:#56676C; --line:#DDE8E9; --card:#F1F6F6;
+  --coral:#D9573A; --coral-soft:#F08A6E; --aqua:#3FB8AF; --aqua-soft:#8ED9D2;
+  --ok:#1F6B63; --ok-bg:#E6F4F2;
+  --band:#083B44; --on-sea:#D6ECEB;
+  --heading:#083B44; --accent-text:#C24A2F; --link:#0F5560;
+  --maxw:1000px;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#071417; --ink:#E3EEEF; --muted:#9DB4B7; --line:#1D3438; --card:#0D2125;
+  --ok:#8ED9D2; --ok-bg:#0E2A2A; --heading:#8ED9D2; --accent-text:#F08A6E; --link:#8ED9D2;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#071417; --ink:#E3EEEF; --muted:#9DB4B7; --line:#1D3438; --card:#0D2125;
+  --ok:#8ED9D2; --ok-bg:#0E2A2A; --heading:#8ED9D2; --accent-text:#F08A6E; --link:#8ED9D2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); line-height:1.6; margin:0;
+  -webkit-font-smoothing:antialiased; overflow-wrap:break-word;}
+h1,h2,h3{font-family:var(--display); font-weight:600; line-height:1.12; text-wrap:balance; margin:0;}
+p{margin:0;}
+a{color:inherit;}
+.wrap{max-width:var(--maxw); margin:0 auto;
+  padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px));}
+.eyebrow{font-family:var(--body); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--accent-text); font-weight:600;}
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23C5A059'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial,sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%23000000'%3EE%3C/text%3E%3C/svg%3E">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.svg">
-    <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23C5A059'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial,sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%23000000'%3EE%3C/text%3E%3C/svg%3E">
+/* ---- top bar ---- */
+.nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--band);
+  border-bottom:1px solid rgba(255,255,255,.08);}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:21; background:var(--band);}
+.nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:14px;}
+.brand{font-family:var(--display); color:#fff; font-weight:600; font-size:1.25rem; letter-spacing:.18em; text-decoration:none;}
+.nav-right{display:flex; align-items:center; gap:18px;}
+.nav-tag{color:var(--on-sea); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;}
+.nav-link{color:#fff; font-size:.82rem; font-weight:600; text-decoration:none; border-bottom:1px solid var(--coral-soft); padding-bottom:1px; white-space:nowrap;}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #060609; color: #d8d4cc; line-height: 1.6;
-            min-height: 100vh; display: flex; flex-direction: column;
-            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-        }
-        ::selection { background: #C5A059; color: #060609; }
-        header {
-            background: rgba(8, 8, 12, 0.95);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            padding: 28px 20px; position: sticky; top: 0; z-index: 100;
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-        }
-        .header-content { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-        .logo-section { display: flex; align-items: center; gap: 15px; }
-        .logo {
-            width: 50px; height: 50px;
-            background: linear-gradient(135deg, #C5A059 0%, #D4AF37 100%);
-            border-radius: 8px; display: flex; align-items: center; justify-content: center;
-            font-size: 24px; font-weight: bold; color: #000000;
-            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
-        }
-        .company-name { font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 700; color: #C5A059; letter-spacing: 3px; text-transform: uppercase; }
-        .tagline { font-size: 12px; color: rgba(197, 160, 89, 0.45); margin-top: 4px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 400; }
-        .header-nav { display: flex; gap: 28px; }
-        .header-nav a { font-size: 13px; color: #888; text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s ease; }
-        .header-nav a:hover { color: #C5A059; }
-        .hero {
-            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
-            padding: 100px 20px 90px; text-align: center;
-            border-bottom: 1px solid #2a2a2a; position: relative;
-        }
-        .hero-content { max-width: 900px; margin: 0 auto; }
-        .hero h1 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 52px; color: #C5A059; margin-bottom: 28px;
-            font-weight: 600; letter-spacing: 1px; line-height: 1.15; white-space: nowrap;
-        }
-        .hero-oneliner {
-            font-size: 13px; color: #C5A059; letter-spacing: 3px; text-transform: uppercase;
-            margin-bottom: 32px; font-weight: 500; padding: 12px 0;
-            border-top: 1px solid rgba(197, 160, 89, 0.1);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.1); display: inline-block;
-        }
-        .hero p { font-size: 18px; color: #b0b0b0; margin-bottom: 44px; line-height: 1.9; max-width: 680px; margin-left: auto; margin-right: auto; }
-        .product { padding: 90px 20px; background: #000000; position: relative; }
-        .product::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.1), transparent); }
-        .product-content { max-width: 1200px; margin: 0 auto; }
-        .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; color: #ffffff; text-align: center; margin-bottom: 16px; font-weight: 500; }
-        .section-subtitle { font-size: 14px; color: #888; text-align: center; margin-bottom: 60px; letter-spacing: 1.5px; text-transform: uppercase; }
-        .product-showcase { background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border: 1px solid #2a2a2a; border-radius: 12px; padding: 50px; position: relative; overflow: hidden; }
-        .product-showcase::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #C5A059, #D4AF37); }
-        .product-name { font-family: 'DM Sans', sans-serif; font-size: 28px; color: #C5A059; margin-bottom: 20px; font-weight: 700; letter-spacing: 4px; }
-        .product-description { font-size: 17px; color: #b0b0b0; line-height: 1.9; margin-bottom: 30px; }
-        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
-        .feature-card { background: #000000; border: 1px solid #2a2a2a; border-radius: 8px; padding: 30px; transition: all 0.3s ease; cursor: default; display: flex; flex-direction: column; overflow: hidden; }
-        .feature-card:hover { border-color: #C5A059; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2); background: #000000; }
-        .feature-card:hover .feature-detail { max-height: 120px; opacity: 1; margin-top: 12px; }
-        .feature-icon { font-size: 40px; margin-bottom: 15px; flex-shrink: 0; }
-        .feature-title { font-size: 18px; color: #C5A059; margin-bottom: 10px; font-weight: 600; flex-shrink: 0; }
-        .feature-text { font-size: 14px; color: #888; line-height: 1.7; word-wrap: break-word; overflow-wrap: break-word; }
-        .feature-detail { font-size: 13px; color: #666; line-height: 1.5; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease; border-top: 1px solid transparent; padding-top: 0; word-wrap: break-word; overflow-wrap: break-word; }
-        .feature-card:hover .feature-detail { border-top-color: #2a2a2a; padding-top: 12px; }
-        .legal { background: #0e0e0e; padding: 70px 20px; position: relative; border-top: 1px solid #2a2a2a; }
-        .legal::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.1), transparent); }
-        .legal-content { max-width: 1200px; margin: 0 auto; }
-        .legal .section-title { font-size: 28px; margin-bottom: 40px; }
-        .legal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .legal-section { background: #000000; border: 1px solid #1e1e1e; border-radius: 8px; padding: 28px; }
-        .legal-title { font-size: 15px; color: #C5A059; margin-bottom: 12px; font-weight: 600; }
-        .legal-text { font-size: 14px; color: #777; line-height: 1.7; }
-        .legal-text a { color: #999; text-decoration: none; border-bottom: 1px solid #333; transition: color 0.2s, border-color 0.2s; }
-        .legal-text a:hover { color: #C5A059; border-color: #C5A059; }
-        .sectors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .sector-item { background: rgba(197,160,89,0.04); border: 1px solid rgba(197,160,89,0.1); border-radius: 6px; padding: 10px 8px; text-align: center; font-size: 11px; color: #999; letter-spacing: 0.3px; transition: all 0.3s ease; }
-        .sector-item:hover { background: rgba(197,160,89,0.08); border-color: rgba(197,160,89,0.2); }
-        .sector-item.active { background: rgba(197,160,89,0.08); border: 1px solid rgba(197,160,89,0.2); color: #C5A059; font-weight: 600; }
-        .model-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        /* Partner section highlight */
-        .partner-section { background: #0a0a0a; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; padding: 70px 20px; position: relative; }
-        .partner-section::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.15), transparent); }
-        .partner-badge { display: inline-block; font-size: 11px; color: #C5A059; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(197,160,89,0.3); padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
-        .priority-sectors { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-        .priority-tag { background: rgba(197,160,89,0.08); border: 1px solid rgba(197,160,89,0.2); border-radius: 4px; padding: 6px 12px; font-size: 12px; color: #C5A059; }
-        footer { background: #000000; padding: 40px 20px; border-top: 1px solid #2a2a2a; margin-top: auto; }
-        .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; }
-        .footer-company { font-size: 16px; color: #C5A059; margin-bottom: 15px; font-weight: 600; }
-        .footer-links { margin-bottom: 20px; }
-        .footer-links a { color: #888; text-decoration: none; margin: 0 15px; font-size: 14px; transition: color 0.3s ease; }
-        .footer-links a:hover { color: #C5A059; }
-        .footer-copyright { font-size: 12px; color: #555; }
-        .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .footer-contact { display: flex; justify-content: center; gap: 30px; margin: 15px 0 12px 0; flex-wrap: wrap; }
-        .footer-contact-item { font-size: 12px; color: #777; }
-        .footer-label { color: #888; margin-right: 5px; }
-        .footer-contact-item a { color: #C5A059; text-decoration: none; }
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 28px; white-space: normal; }
-            .hero p { font-size: 16px; }
-            .company-name { font-size: 20px; }
-            .header-nav { display: none; }
-            .product-showcase { padding: 30px 20px; }
-            .section-title { font-size: 28px; }
-            .feature-grid { grid-template-columns: 1fr; }
-            .sectors-grid { grid-template-columns: repeat(2, 1fr); }
-            .model-cards-grid { grid-template-columns: 1fr; }
-            .priority-sectors { gap: 6px; }
-        }
-        @media (max-width: 600px) {
-            .footer-contact { flex-direction: column; gap: 8px; text-align: center; }
-        }
-    </style>
+/* ---- hero ---- */
+.hero{background:
+   radial-gradient(120% 90% at 88% 8%, rgba(217,87,58,.18), transparent 55%),
+   radial-gradient(100% 120% at 0% 100%, rgba(63,184,175,.20), transparent 50%),
+   linear-gradient(160deg, var(--sea), var(--sea-2) 70%, #062E35);
+  color:#fff; position:relative; overflow:hidden;}
+.hero .wrap{padding-block:clamp(48px,11vw,104px);}
+.hero .eyebrow{color:var(--coral-soft);}
+.hero h1{color:#fff; font-size:clamp(2.1rem,7vw,3.9rem); margin:16px 0 0; max-width:17ch;}
+.hero .lede{color:var(--on-sea); font-size:clamp(1.02rem,2.4vw,1.2rem); margin-top:20px; max-width:54ch;}
+.hero .status{display:inline-flex; align-items:center; gap:9px; margin-top:28px; font-size:.82rem;
+  color:#EAF6F5; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  padding:8px 14px; border-radius:999px; max-width:100%;}
+.dot{flex:none; width:8px; height:8px; border-radius:50%; background:var(--coral-soft); box-shadow:0 0 0 4px rgba(240,138,110,.25);}
+.hero .cta{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;}
+.btn{display:inline-block; font-weight:600; font-size:.92rem; padding:12px 22px; border-radius:7px; text-decoration:none;}
+.btn-main{background:var(--coral); color:#fff;}
+.btn-ghost{border:1px solid rgba(255,255,255,.3); color:#fff;}
+.hero-edge{height:5px; background:linear-gradient(90deg, var(--sea), var(--aqua) 50%, var(--coral));}
+
+/* ---- section scaffold ---- */
+section{padding-block:clamp(44px,8vw,78px);}
+.sec-head{max-width:62ch;}
+.sec-head h2{font-size:clamp(1.6rem,4.5vw,2.35rem); margin-top:10px; color:var(--ink);}
+.sec-head p{color:var(--muted); margin-top:14px; font-size:1.02rem;}
+.sec-head p + p{margin-top:12px;}
+.alt{background:var(--card);}
+
+/* ---- what it does: three cards ---- */
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; min-width:0;}
+.card .k{font-family:var(--display); font-size:1.15rem; color:var(--heading); margin-bottom:8px; line-height:1.25;}
+.card p{color:var(--muted); font-size:.95rem;}
+.who{margin-top:26px; padding:16px 18px; border:1px solid var(--line); border-left:4px solid var(--aqua);
+  border-radius:9px; font-size:.95rem; color:var(--ink); max-width:62ch;}
+
+/* ---- at-sea feature band ---- */
+.feature{background:var(--band); color:#fff;}
+.feature .inner{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;}
+.feature h2{color:#fff; font-size:clamp(1.6rem,4.5vw,2.3rem); margin-top:10px;}
+.feature .eyebrow{color:var(--aqua-soft);}
+.feature p{color:var(--on-sea); margin-top:16px; font-size:1.05rem;}
+.feature .pull{margin-top:22px; border-left:3px solid var(--coral); padding-left:18px;
+  font-family:var(--display); font-size:1.3rem; color:#fff; line-height:1.3;}
+.panel{border-radius:14px; border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  padding:30px 28px; min-width:0;}
+.panel .stat{font-family:var(--display); font-size:1.7rem; color:var(--aqua-soft); line-height:1.1;}
+.panel p{color:var(--on-sea); margin-top:8px; font-size:.98rem;}
+.panel a{color:var(--aqua-soft);}
+.rule{height:1px; background:rgba(255,255,255,.14); margin:22px 0;}
+
+/* ---- corporate / contact ---- */
+.corp{display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:28px;}
+.corp .block{min-width:0;}
+.corp .block h3{font-family:var(--body); font-weight:700; font-size:.78rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent-text); margin-bottom:10px;}
+.corp .block p{color:var(--muted); font-size:.97rem;}
+.corp a{color:var(--link); text-decoration:none; border-bottom:1px solid var(--line);}
+
+.role{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:30px;}
+.role .card .k{font-size:1.05rem;}
+@media (max-width:820px){.role{grid-template-columns:1fr;}}
+/* ---- footer ---- */
+.foot{background:var(--band); color:var(--on-sea);}
+.foot .wrap{padding-block:30px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; font-size:.82rem;}
+.foot .brand{font-size:1rem; letter-spacing:.14em;}
+.foot a{color:#fff;}
+.foot .legal{max-width:70ch;}
+
+/* ---- responsive ---- */
+@media (max-width:820px){
+  .grid3{grid-template-columns:1fr 1fr;}
+  .feature .inner{grid-template-columns:1fr;}
+  .corp{grid-template-columns:1fr;}
+}
+@media (max-width:520px){
+  .grid3{grid-template-columns:1fr;}
+  .nav-tag{display:none;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--coral-soft); outline-offset:3px;}
+section[id]{scroll-margin-top:70px;}
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <div class="logo-section">
-                <div class="logo">E</div>
-                <div>
-                    <div class="company-name">EMOOLA<sup style="font-size:14px;">&reg;</sup></div>
-                    <div class="tagline">Financial Data Services &amp; Market Intelligence</div>
-                </div>
-            </div>
-            <nav class="header-nav">
-                <a href="#product">Product</a>
-                <a href="#model">Model</a>
-                <a href="#partner">Partner</a>
-                <a href="https://emoola.net/privacy.html">Privacy</a>
-            </nav>
-        </div>
-    </header>
 
-    <section class="hero reveal">
-        <div class="hero-content">
-            <h1>Building the Future of Financial Data</h1>
-            <div class="hero-oneliner">Market data and financial intelligence for institutional clients across petroleum, energy, and commodity markets</div>
-            <p>We are building a network of specialist financial data companies across 20 sectors of the global market. Further information is available on request &mdash; contact <a href="mailto:info@emoola.net" style="color:#C5A059;">info@emoola.net</a></p>
-        </div>
-    </section>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/">EMOOLA</a>
+  <div class="nav-right">
+    <span class="nav-tag">Commodity&nbsp;&amp;&nbsp;Energy&nbsp;Data</span>
+    <a class="nav-link" href="#role">The director role</a>
+  </div>
+</div></nav>
 
-    <section class="product reveal" id="product" style="scroll-margin-top: 90px;">
-        <div class="product-content">
-            <h2 class="section-title">Our Flagship Product</h2>
-            <p class="section-subtitle">In Development &mdash; Financial Data &amp; Market Intelligence</p>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Commodity &amp; Energy (EMOOLA) Ltd</span>
+    <h1>Data on seaborne energy, from sea to screen</h1>
+    <p class="lede">A UK company building data and analysis on crude oil, refined products and LNG moving by sea, for traders, financiers and insurers.</p>
+    <span class="status"><span class="dot"></span>Founding stage &middot; Pre-revenue &middot; No services operating yet</span>
+    <div class="cta">
+      <a class="btn btn-main" href="#role">The director role</a>
+      <a class="btn btn-ghost" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+<div class="hero-edge"></div>
 
-            <div class="product-showcase">
-                <div class="product-name">EMOOLA PLATFORM</div>
-                <p class="product-description">
-                    A data platform in development, designed to deliver market intelligence across petroleum, energy, and commodity markets. The architecture is planned around AI-accelerated infrastructure intended to serve 20 specialist sectors through a network of expert-led companies.
-                </p>
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What the company will do</span>
+      <h2>One sector, done well</h2>
+      <p>Energy moves by sea every day, and the people who trade, finance and insure it need to know where it is, where it is going and what it is worth.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="k">Cargo and flow data</div><p>Where crude, products and LNG cargoes are, and how energy is moving between regions.</p></div>
+      <div class="card"><div class="k">Pricing and analysis</div><p>Market data and analysis for institutional clients in the energy trade.</p></div>
+      <div class="card"><div class="k">Vessel connectivity</div><p>Planned: a satellite connection to vessels at sea, as a direct source of vessel and cargo data.</p></div>
+    </div>
+    <p class="who"><strong>Who it is for:</strong> energy traders, financiers, insurers and shipping companies. Business clients only.</p>
+  </div>
+</section>
 
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">&#x1F4CA;</div>
-                        <div class="feature-title">Market Data</div>
-                        <div class="feature-text">Designed to provide real-time data visualisation and analysis for petroleum, energy, and commodity markets</div>
-                        <div class="feature-detail">Planned to include multi-asset class coverage with institutional-grade data feeds and configurable alerting across commodity and energy sectors.</div>
-                    </div>
+<section class="feature" id="sea">
+  <div class="wrap inner">
+    <div>
+      <span class="eyebrow">From sea to screen</span>
+      <h2>The data starts at sea</h2>
+      <p>A tanker can be at sea for weeks, and its cargo may change hands on the way. Data from the vessel, combined with market information, shows what is moving, where, and at what value.</p>
+      <div class="pull">Vessel, data, analysis, client.</div>
+    </div>
+    <div class="panel">
+      <div class="stat">About 46 million</div>
+      <p>Barrels of crude oil moved by sea each day in early 2026, before disruption to Gulf shipping reduced flows (<a href="https://www.bimco.org/news-insights/market-analysis/shipping-number-of-the-week/2026/0414-snow/" target="_blank" rel="noopener noreferrer">BIMCO, April 2026</a>).</p>
+      <div class="rule"></div>
+      <div class="stat">Crude, products, LNG</div>
+      <p>The company starts with seaborne energy, where data from the vessel matters most.</p>
+    </div>
+  </div>
+</section>
 
-                    <div class="feature-card">
-                        <div class="feature-icon">&#x1F510;</div>
-                        <div class="feature-title">Secure Infrastructure</div>
-                        <div class="feature-text">Architecture designed around institutional-grade encryption and data custody standards</div>
-                        <div class="feature-detail">Planned to incorporate end-to-end encryption, institutional key management, and compliant data handling procedures, in line with financial-data-services standards.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="role" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The director role</span>
+      <h2>Lead your own company, as principal</h2>
+      <p>The company is built around one sector-expert director, who leads it as owner, not as an employee.</p>
+    </div>
+    <div class="role">
+      <div class="card"><div class="k">Majority shareholding</div><p>The founding director holds a majority shareholding and leads the company as principal, on terms agreed privately.</p></div>
+      <div class="card"><div class="k">What EMOOLA provides</div><p>EMOOLA holds a minority shareholding and provides the brand and trade marks, the platform, the compliance framework and the back office.</p></div>
+      <div class="card"><div class="k">Who we are looking for</div><p>10+ years in commodity or energy data, pricing or analysis, with client relationships, ideally in the UK, the Middle East or Asia. To express interest, send a short note and CV to <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;">&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;</a>.</p></div>
+      <div class="card"><div class="k">Stage</div><p>The company is at the founding stage. It is pre-revenue and no services are operating yet. Initial conversations are non-binding.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- The EMOOLA Model -->
-    <section class="legal reveal" id="model" style="scroll-margin-top: 90px;">
-        <div class="legal-content">
-            <h2 class="section-title">The EMOOLA Model</h2>
-            <p class="section-subtitle">A New Approach to Financial Data Services</p>
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Company information</span>
+      <h2>Commodity &amp; Energy (EMOOLA) Ltd</h2>
+    </div>
+    <div class="corp">
+      <div class="block">
+        <h3>Company</h3>
+        <p>Registered in England &amp; Wales, no. <a href="https://find-and-update.company-information.service.gov.uk/company/17247777" target="_blank" rel="noopener noreferrer">17247777</a>, incorporated 28 May 2026.<br>
+        Aston House, Newcastle upon Tyne, NE5 1NB.</p>
+      </div>
+      <div class="block">
+        <h3>Trade marks</h3>
+        <p>EMOOLA is a <a href="https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004343921" target="_blank" rel="noopener noreferrer">registered UK trade mark</a> of EMOOLA LTD (no. 09594521), used by the company under licence.</p>
+      </div>
+      <div class="block">
+        <h3>Independence</h3>
+        <p>The company operates separately from other businesses connected to its shareholders. Their confidential information is not used in its data products.</p>
+      </div>
+      <div class="block">
+        <h3>Contact</h3>
+        <p>Business enquiries and director applications.<br><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;">&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="legal-grid" style="grid-template-columns: 1fr; max-width: 900px; margin: 0 auto;">
-                <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                    <div class="legal-title">The Opportunity</div>
-                    <div class="legal-text" style="line-height: 1.8;">
-                        The global financial data market is estimated in the hundreds of billions (USD) annually. It is dominated
-                        by a small number of established providers who charge $12,000 to $27,000+ per
-                        user per year. Most of the market is priced out. EMOOLA is building an alternative
-                        &mdash; a network of 20 specialist companies, each run by an industry expert,
-                        built on AI-accelerated infrastructure (in development). Further information is available on request via <a href="mailto:info@emoola.net">info@emoola.net</a>.
-                    </div>
-                </div>
-            </div>
+<footer class="foot"><div class="wrap">
+  <span class="brand">EMOOLA</span>
+  <span class="legal"><a href="privacy.html">Privacy Policy</a> &middot; &copy; 2026 Commodity &amp; Energy (EMOOLA) Ltd. For information only. Not an offer or solicitation. Business clients only.</span>
+</div></footer>
 
-            <div style="max-width: 900px; margin: 40px auto 0;">
-                <p style="font-size: 13px; color: #C5A059; text-align: center; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;">
-                    20 Specialist Sectors
-                </p>
-                <div class="sectors-grid">
-                    <div class="sector-item">ESG &amp; Sustainability</div>
-                    <div class="sector-item">Risk &amp; Compliance</div>
-                    <div class="sector-item active">Commodity &amp; Energy Pricing</div>
-                    <div class="sector-item">Index Creation</div>
-                    <div class="sector-item">Credit &amp; Risk Analytics</div>
-                    <div class="sector-item">Entity &amp; Reference Data</div>
-                    <div class="sector-item">Market Data &amp; Pricing</div>
-                    <div class="sector-item">Alternative Data</div>
-                    <div class="sector-item">Economic &amp; Macro Data</div>
-                    <div class="sector-item">Private Company Intelligence</div>
-                    <div class="sector-item">Real Estate &amp; Property</div>
-                    <div class="sector-item">Fixed Income &amp; Bonds</div>
-                    <div class="sector-item">FX &amp; Currency</div>
-                    <div class="sector-item">Financial News &amp; Research Data</div>
-                    <div class="sector-item">Wealth Data &amp; Analytics</div>
-                    <div class="sector-item">Regulatory &amp; Legal</div>
-                    <div class="sector-item">Insurance Data &amp; Analytics</div>
-                    <div class="sector-item">Trade Finance</div>
-                    <div class="sector-item">Payments Data &amp; Analytics</div>
-                    <div class="sector-item">Tax &amp; Accounting</div>
-                </div>
-            </div>
-
-            <div style="max-width: 900px; margin: 30px auto 0;">
-                <div class="model-cards-grid" style="grid-template-columns: 1fr;">
-                    <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                        <div class="legal-title">First Node</div>
-                        <div class="legal-text" style="line-height: 1.8;">
-                            EMOOLA's initial node covers Commodity &amp; Energy Pricing &mdash; specifically
-                            petroleum and energy market data. This sector aligns directly with our existing
-                            corporate infrastructure and investor relationships in international commodity markets.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Partner / Director Section -->
-    <section class="partner-section reveal" id="partner">
-        <div class="legal-content">
-            <div style="max-width: 900px; margin: 0 auto;">
-                <div style="text-align: center; margin-bottom: 40px;">
-                    <span class="partner-badge">For Sector Specialists</span>
-                    <h2 class="section-title" style="margin-top: 16px;">Lead a Sector &mdash; Partner Opportunity</h2>
-                    <p class="section-subtitle">Principal ownership. Your sector. Your clients.</p>
-                </div>
-
-                <div class="legal-grid" style="grid-template-columns: 1fr; gap: 24px;">
-
-                    <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                        <div class="legal-title">The Network Model</div>
-                        <div class="legal-text" style="line-height: 1.8;">
-                            EMOOLA operates as a network: each data sector is structured as its own independent company &mdash; a &ldquo;node&rdquo; &mdash; led by a sector-expert director who holds 51% ownership of that node. EMOOLA provides the platform, brand licence, compliance framework, and central support. The director is the principal of their own sector business within the network, not an employee.
-                        </div>
-                    </div>
-
-                    <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                        <div class="legal-title">Who We Are Looking For</div>
-                        <div class="legal-text" style="line-height: 1.8;">
-                            We are seeking senior professionals from the financial-data-services world who bring genuine sector expertise and genuine client relationships &mdash; people whose existing customers would realistically follow them to a better-priced specialist data offering. This is a principal-level ownership opportunity in an early-stage venture, for someone who believes in the model and brings their own market. It is not a salaried post.
-                        </div>
-                    </div>
-
-                    <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                        <div class="legal-title">Priority Sectors</div>
-                        <div class="legal-text" style="line-height: 1.8;">
-                            We are currently prioritising the following sectors for first-wave node formation:
-                        </div>
-                        <div class="priority-sectors">
-                            <span class="priority-tag">Commodity &amp; Energy</span>
-                            <span class="priority-tag">ESG &amp; Sustainability</span>
-                            <span class="priority-tag">Risk &amp; Compliance</span>
-                            <span class="priority-tag">Trade Finance</span>
-                            <span class="priority-tag">Payments Data &amp; Analytics</span>
-                        </div>
-                        <div class="legal-text" style="line-height: 1.8; margin-top: 12px;">
-                            A strong generalist who would take one sector and help develop adjacent ones is also of interest.
-                        </div>
-                    </div>
-
-                    <div class="legal-section" style="background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%); border-color: #2a2a2a;">
-                        <div class="legal-title">How to Express Interest</div>
-                        <div class="legal-text" style="line-height: 1.8;">
-                            Initial interest can be expressed on a non-binding, in-principle basis. No formal commitment is required at this stage &mdash; formal engagement follows once the structure is confirmed and mutual fit is established. If you lead or have led a financial-data business and want to discuss a sector partnership, contact <a href="mailto:info@emoola.net">info@emoola.net</a>.
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Corporate Information -->
-    <section class="legal reveal">
-        <div class="legal-content">
-            <h2 class="section-title">Corporate Information</h2>
-
-            <div class="legal-grid">
-                <div class="legal-section">
-                    <div class="legal-title">Company Registration</div>
-                    <div class="legal-text">
-                        EMOOLA LTD is incorporated in England &amp; Wales as a financial data services and technology company,
-                        developing market intelligence solutions for institutional clients.
-                        Verify via <a href="https://data.companieshouse.gov.uk/doc/company/09594521" target="_blank" rel="noopener noreferrer">Companies House</a>.
-                    </div>
-                </div>
-
-                <div class="legal-section">
-                    <div class="legal-title">Technology</div>
-                    <div class="legal-text">
-                        AI-accelerated data platform (in development), designed to serve 20 specialist sectors
-                        from one central infrastructure. Architecture planned around institutional-grade
-                        data handling and secure design principles.
-                    </div>
-                </div>
-
-                <div class="legal-section">
-                    <div class="legal-title">Development Status</div>
-                    <div class="legal-text">
-                        Platform in development. Further information is available on request via
-                        <a href="mailto:info@emoola.net">info@emoola.net</a>.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-company">EMOOLA LTD</div>
-            <div class="footer-contact">
-                <div class="footer-contact-item">
-                    <span class="footer-label">Email:</span>
-                    <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;">&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;</a>
-                </div>
-                <div class="footer-contact-item">
-                    <span class="footer-label">Registered Office:</span>
-                    <span>Aston House, Newcastle Upon Tyne, NE5 1NB, United Kingdom</span>
-                </div>
-            </div>
-            <div class="footer-links">
-                <a href="https://emoola.net/privacy.html">Privacy Policy</a>
-                <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#110;&#102;&#111;&#64;&#101;&#109;&#111;&#111;&#108;&#97;&#46;&#110;&#101;&#116;">Contact</a>
-            </div>
-            <div class="footer-copyright">&copy; 2015&ndash;2026 EMOOLA LTD. All Rights Reserved. Registered in England &amp; Wales.</div>
-        </div>
-    </footer>
-
-    <script>
-    (function() {
-        'use strict';
-        var els = document.querySelectorAll('.reveal');
-        var obs = new IntersectionObserver(function(entries) {
-            entries.forEach(function(e) {
-                if (e.isIntersecting) e.target.classList.add('visible');
-            });
-        }, { threshold: 0.08 });
-        els.forEach(function(el) { obs.observe(el); });
-    })();
-    </script>
 </body>
 </html>
